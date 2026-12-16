@@ -1,7 +1,7 @@
 import {authConfigured, session} from '../lib/auth.js';
 import {eachField, readContent, storageConfigured} from '../lib/content.js';
 import {html, json} from '../lib/http.js';
-import {escape, layout} from '../lib/render.js';
+import {escape, layout} from '../public/render.js';
 
 const sections = {
   site: 'Site identity & SEO', navigation: 'Navigation', hero: 'Homepage banner',
@@ -41,7 +41,7 @@ function formFields(content) {
       : `<input ${common} type="${type}" value="${escape(value)}">`;
     groups.get(section).push(`<div class="editor-field"><label for="${path}">${label}</label>${control}</div>`);
   });
-  return Object.entries(sections).map(([key, title]) => `<details class="editor-section" ${key === 'hero' ? 'open' : ''}><summary>${title}</summary><div class="editor-fields">${groups.get(key).join('')}</div></details>`).join('');
+  return Object.entries(sections).map(([key, title]) => `<details class="editor-section" data-section="${key}" ${key === 'hero' ? 'open' : ''}><summary>${title}</summary><div class="editor-fields">${groups.get(key).join('')}</div></details>`).join('');
 }
 
 function adminPage(body, status = 200) {
@@ -70,11 +70,24 @@ export default {
     }
 
     return adminPage(`<header class="editor-header"><div class="admin-wrap"><a class="back-link" href="/" target="_blank" rel="noopener">View website ↗</a><form action="/api/auth?action=logout" method="post"><button class="sign-out" type="submit">Sign out</button></form></div></header>
-    <main class="admin-wrap editor-main"><h1>Content editor</h1><p>Signed in as ${escape(email)}</p><p>Open a section to edit its text. Publishing updates the live website.</p>
+    <main class="admin-wrap editor-main"><h1>Content editor</h1><p>Signed in as ${escape(email)}</p><p>Edits appear in the preview as you type. Publish when you’re ready to update the live site.</p>
     <a class="text-link" href="/api/cms?download=subscribers">Download newsletter subscribers</a>
+    <div class="editor-workspace">
     <form id="editor" data-revision="${escape(published.revision || '')}">
-      <div class="publish-bar"><p role="status" id="publish-status" aria-live="polite">Ready to edit.</p><button class="button solid-button" type="submit" disabled>Publish changes</button></div>
+      <div class="publish-bar"><p role="status" id="publish-status" aria-live="polite">Ready to edit.</p><div class="publish-actions"><button class="button preview-button" id="show-preview" type="button" aria-controls="live-preview" aria-expanded="false" hidden>Show preview</button><button class="button solid-button" type="submit" disabled>Publish changes</button></div></div>
       ${formFields(published.content)}
-    </form><script src="/admin.js" type="module"></script></main>`);
+    </form>
+    <aside class="preview-panel" id="live-preview" aria-labelledby="preview-title" hidden>
+      <div class="preview-toolbar">
+        <h2 id="preview-title">Live preview</h2>
+        <div class="preview-modes" role="group" aria-label="Preview screen size">
+          <button type="button" data-preview-width="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-preview-width="mobile" aria-pressed="false">Mobile</button>
+        </div>
+        <button class="preview-close" type="button" aria-label="Hide preview">Hide</button>
+      </div>
+      <div class="preview-viewport"><iframe title="Website draft preview" sandbox="allow-same-origin"></iframe></div>
+    </aside>
+    </div><script src="/admin.js" type="module"></script></main>`);
   }
 };

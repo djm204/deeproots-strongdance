@@ -1,6 +1,6 @@
 import {defaultContent, readContent} from '../lib/content.js';
 import {html, json} from '../lib/http.js';
-import {renderSite} from '../lib/render.js';
+import {renderSite} from '../public/render.js';
 
 export default {
   async fetch(request) {

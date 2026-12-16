@@ -1,6 +1,6 @@
 import {defaultContent, readContent, storageConfigured, subscribe, validEmail} from '../lib/content.js';
 import {boundedText, html, isSameOrigin, json} from '../lib/http.js';
-import {escape, layout} from '../lib/render.js';
+import {escape, layout} from '../public/render.js';
 
 async function result(request, status) {
   if (request.headers.get('Accept')?.includes('application/json')) return json({success: status === 200}, status);

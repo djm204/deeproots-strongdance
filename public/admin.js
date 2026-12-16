@@ -1,4 +1,7 @@
+import {mountPreview} from './preview.js';
+
 const form = document.querySelector('#editor');
+mountPreview(form);
 const publish = form.querySelector('button[type="submit"]');
 const status = document.querySelector('#publish-status');
 let changed = false;

@@ -8,7 +8,7 @@ import newsletter from '../api/newsletter.js';
 import site from '../api/site.js';
 import {session} from '../lib/auth.js';
 import {defaultContent, eachField, validateFields} from '../lib/content.js';
-import {renderSite} from '../lib/render.js';
+import {renderSite} from '../public/render.js';
 
 delete process.env.BLOB_READ_WRITE_TOKEN;
 const origin = 'http://127.0.0.1:3000';
@@ -37,6 +37,12 @@ assert.throws(() => validateFields({...fields, 'footer.instagramUrl': 'javascrip
 assert.throws(() => validateFields({...fields, 'contact.email': 'bad'}));
 assert.throws(() => validateFields({...fields, 'videos.items.0.id': 'short'}));
 assert.match(renderSite(validateFields({...fields, 'hero.headline': '<script>alert(1)</script>'})), /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+const preview = renderSite({...defaultContent, hero: {...defaultContent.hero, headline: '<script>Draft</script>'}}, {preview: true});
+assert.match(preview, /&lt;script&gt;Draft&lt;\/script&gt;/);
+assert.doesNotMatch(preview, /<script|<noscript/);
+assert.match(preview, /data-extra hidden/);
+assert.match(markup, /<script src="\/site.js"/);
+
 
 const gate = await admin.fetch(request('/admin'));
 assert.equal(gate.status, 200);

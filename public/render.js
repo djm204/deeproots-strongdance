@@ -26,7 +26,7 @@ const link = (url, label, className = 'text-link', glyph = 'arrow') => `<a class
 const externalLink = (url, label, className = 'text-link') => `<a class="${className}" href="${href(url)}" target="_blank" rel="noopener noreferrer">${e(label)} ${icon('diagonal')}</a>`;
 const sectionTitle = (eyebrow, title, description = '') => `<p class="eyebrow">${e(eyebrow)}</p><h2>${e(title)}</h2>${description ? `<p class="intro">${e(description)}</p>` : ''}`;
 
-export function layout({ title, description, body, admin = false, preload = false }) {
+export function layout({ title, description, body, admin = false, preload = false, preview = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -39,7 +39,7 @@ ${admin ? '<meta name="robots" content="noindex, nofollow">' : `<meta property="
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 ${preload ? '<link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>' : ''}
 <link rel="stylesheet" href="/styles.css">
-${admin ? '<link rel="stylesheet" href="/admin.css">' : preload ? '<script src="/site.js" type="module"></script>' : ''}
+${admin ? '<link rel="stylesheet" href="/admin.css">' : preload && !preview ? '<script src="/site.js" type="module"></script>' : ''}
 </head>
 <body${admin ? ' class="admin-page"' : ''}>${body}</body></html>`;
 }
@@ -48,7 +48,7 @@ const videoPhotos = ['fusion', 'drum', 'arabic', 'lights', 'gangstas', 'bhangra'
 export const featuredPhotos = [44, 25, 16, 22, 12, 29, 19, 10, 21];
 const photoOrder = [...featuredPhotos, ...Array.from({length: 45}, (_, i) => i + 1).filter(id => !featuredPhotos.includes(id))];
 
-export function renderSite(c) {
+export function renderSite(c, {preview = false} = {}) {
   const { site, navigation: nav, hero, about, offerings: offers, videos, quote, gallery, contact, newsletter, footer, controls } = c;
   const brand = `<a class="brand" href="#top" aria-label="${e(site.brand)}"><span class="brand-mark">${icon('mark')}</span><span>${e(site.brandFirstLine)}<small>${e(site.brandSecondLine)}</small></span></a>`;
   const navLinks = ['about', 'offerings', 'videos', 'gallery', 'contact'].map(id => `<a href="#${id}">${e(nav[id])}</a>`).join('');
@@ -91,14 +91,14 @@ export function renderSite(c) {
 <section id="videos" class="videos section-padding">
   <div class="wrap"><div class="section-top"><div class="section-heading">${sectionTitle(videos.eyebrow, videos.title, videos.description)}</div>${externalLink(videos.channelUrl, videos.channelLabel)}</div><div class="video-grid">${videoCards}</div></div>
 </section>
-<section class="quote">
+<section id="quote" class="quote">
   ${image('quote', '', 'quote-image')}
   <div class="wrap quote-inner"><span class="quote-symbol" aria-hidden="true">“</span><blockquote>${e(quote.line)} <em>${e(quote.accent)}</em></blockquote><p class="eyebrow">${e(quote.attribution)}</p></div>
 </section>
 <section id="gallery" class="gallery section-padding">
   <div class="wrap"><div class="section-heading">${sectionTitle(gallery.eyebrow, gallery.title, gallery.description)}</div><div class="gallery-grid" id="gallery-photos">${galleryCards}</div>
   <button class="button gallery-toggle" type="button" aria-expanded="false" aria-controls="gallery-photos" data-more="${e(gallery.showAll)}" data-less="${e(gallery.showLess)}" hidden><span>${e(gallery.showAll)}</span> ${icon('arrow')}</button>
-  <noscript><style>.gallery-card[hidden]{display:block!important}</style></noscript></div>
+  ${preview ? '' : '<noscript><style>.gallery-card[hidden]{display:block!important}</style></noscript>'}</div>
 </section>
 <section id="contact" class="contact section-padding">
   <div class="wrap contact-grid">
@@ -114,5 +114,5 @@ export function renderSite(c) {
 <footer class="site-footer"><div class="wrap footer-inner">${brand}<div class="socials">${externalLink(footer.instagramUrl, footer.instagram)}${externalLink(footer.facebookUrl, footer.facebook)}${externalLink(videos.channelUrl, footer.youtube)}</div><a class="to-top" href="#top">${e(footer.backToTop)} ${icon('up')}</a></div><div class="wrap footer-bottom">© ${new Date().getFullYear()} ${e(footer.copyright)}</div></footer>
 <dialog id="photo-dialog" class="lightbox" aria-label="${e(controls.photoViewer)}"><div class="dialog-inner"><button class="close-dialog" type="button" aria-label="${e(controls.close)}" autofocus>${icon('close')}</button><button class="photo-previous" type="button" aria-label="${e(controls.previousPhoto)}">${icon('previous')}</button><figure><img alt=""><figcaption aria-live="polite"></figcaption></figure><button class="photo-next" type="button" aria-label="${e(controls.nextPhoto)}">${icon('next')}</button></div></dialog>
 <dialog id="video-dialog" class="lightbox" aria-label="${e(controls.videoViewer)}"><div class="dialog-inner"><button class="close-dialog" type="button" aria-label="${e(controls.close)}" autofocus>${icon('close')}</button><div class="video-player"></div><a class="text-link video-fallback" target="_blank" rel="noopener noreferrer">${e(videos.openVideoLabel)} ${icon('diagonal')}</a></div></dialog>`;
-  return layout({title: site.title, description: site.description, body, preload: true});
+  return layout({title: site.title, description: site.description, body, preload: true, preview});
 }
