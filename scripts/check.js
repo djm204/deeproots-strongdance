@@ -25,7 +25,8 @@ const homepage = await site.fetch(request('/'));
 assert.equal(homepage.status, 200);
 const markup = await homepage.text();
 assert.equal((markup.match(/data-photo data-caption/g) || []).length, 45);
-assert.equal((markup.match(/data-video=/g) || []).length, 6);
+assert.equal((markup.match(/data-video=/g) || []).length, 5);
+assert.doesNotMatch(markup, /RRQlrgtBlIw/);
 for (const [, asset] of markup.matchAll(/(?:src|href)="(\/(?:media|fonts)\/[^"]+)"/g)) {
   await access(new URL('../public' + asset, import.meta.url));
 }

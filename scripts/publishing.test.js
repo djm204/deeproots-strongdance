@@ -63,6 +63,15 @@ test('a fresh editor can publish using the revision from its read', async () => 
   assert.equal(headCalls, 0);
 });
 
+test('older published content does not expose the removed private video', async () => {
+  store({
+    ...defaults,
+    videos: {...defaults.videos, items: [...defaults.videos.items, {title: 'Bhangra Music', id: 'RRQlrgtBlIw'}]}
+  });
+  const {content} = await readContent();
+  assert.deepEqual(content.videos.items, defaults.videos.items);
+});
+
 test('an already-open editor can still publish if its weak revision is current', async () => {
   await writeContent(draft, 'W/' + stored.etag);
   assert.deepEqual((await readContent()).content, draft);

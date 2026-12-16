@@ -44,7 +44,7 @@ ${admin ? '<link rel="stylesheet" href="/admin.css">' : preload && !preview ? '<
 <body${admin ? ' class="admin-page"' : ' id="top"'}>${body}</body></html>`;
 }
 
-const videoPhotos = ['fusion', 'drum', 'arabic', 'lights', 'gangstas', 'bhangra'];
+const videoPhotos = ['fusion', 'drum', 'arabic', 'lights', 'gangstas'];
 export const featuredPhotos = [44, 25, 16, 22, 12, 29, 19, 10, 21];
 const photoOrder = [...featuredPhotos, ...Array.from({length: 45}, (_, i) => i + 1).filter(id => !featuredPhotos.includes(id))];
 
