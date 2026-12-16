@@ -25,8 +25,10 @@ export default {
       const body = await boundedText(request, 160_000);
       if (body === null) return json({error: 'The content is too large.'}, 413);
       const payload = JSON.parse(body);
-      if (typeof payload.revision !== 'string' || payload.revision.length > 150) throw new Error('Reload the editor and try again.');
       revision = payload.revision;
+      if (typeof revision !== 'string' || revision.length > 150 || (revision && !/^(?:W\/)?"[^"\r\n]+"$/.test(revision))) {
+        throw new Error('Reload the editor and try again.');
+      }
       content = validateFields(payload.fields);
     } catch (error) {
       return json({error: error instanceof SyntaxError ? 'Invalid form data.' : error.message}, 400);
