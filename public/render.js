@@ -41,7 +41,7 @@ ${preload ? '<link rel="preload" href="/fonts/playfair.woff2" as="font" type="fo
 <link rel="stylesheet" href="/styles.css">
 ${admin ? '<link rel="stylesheet" href="/admin.css">' : preload && !preview ? '<script src="/site.js" type="module"></script>' : ''}
 </head>
-<body${admin ? ' class="admin-page"' : ''}>${body}</body></html>`;
+<body${admin ? ' class="admin-page"' : ' id="top"'}>${body}</body></html>`;
 }
 
 const videoPhotos = ['fusion', 'drum', 'arabic', 'lights', 'gangstas', 'bhangra'];
@@ -66,11 +66,11 @@ export function renderSite(c, {preview = false} = {}) {
   }).join('');
   const body = `
 <a class="skip-link" href="#main">${e(site.skipLink)}</a>
-<header class="site-header" id="top">
-  <div class="wrap header-inner">${brand}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>${icon('menu')} ${e(site.menu)}</button><nav id="site-nav" aria-label="${e(site.navigationLabel)}">${navLinks}</nav>
+<header class="site-header">
+  <div class="wrap header-inner">${brand}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>${icon('menu')} ${e(site.menu)}</button><nav id="site-nav" aria-label="${e(site.navigationLabel)}">${navLinks}${link(emailLink(contact.email, contact.bookingSubject), nav.booking, 'button nav-booking', 'diagonal')}</nav>
   ${link(emailLink(contact.email, contact.bookingSubject), nav.booking, 'button header-booking', 'diagonal')}</div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-image">${image('gallery-44', hero.photoAlt, '', true)}</div>
   <div class="wrap hero-inner">

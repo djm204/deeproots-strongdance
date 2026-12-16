@@ -87,7 +87,9 @@ export function mountPreview(form) {
       syncControls();
     }
     if (selected) {
-      const top = selected.getBoundingClientRect().top + doc.scrollingElement.scrollTop - 10;
+      const header = doc.querySelector('.site-header');
+      const inset = doc.defaultView.getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+      const top = selected.getBoundingClientRect().top + doc.scrollingElement.scrollTop - inset - 10;
       doc.scrollingElement.scrollTo({top, behavior: 'instant'});
     }
   }
@@ -126,11 +128,10 @@ export function mountPreview(form) {
       if (target.matches('.menu-toggle')) menuExpanded = !menuExpanded;
       if (target.matches('.gallery-toggle')) galleryExpanded = !galleryExpanded;
       const href = target.getAttribute('href');
-      if (href?.startsWith('#')) {
-        menuExpanded = false;
-        if (href.length > 1) focusSection(href);
-      }
+      const anchor = href?.startsWith('#') && href.length > 1 ? href : null;
+      if (anchor) menuExpanded = false;
       syncControls();
+      focusSection(anchor);
     });
     doc.addEventListener('submit', event => event.preventDefault());
     syncControls();

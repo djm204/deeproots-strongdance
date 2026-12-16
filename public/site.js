@@ -11,6 +11,9 @@ menu.addEventListener('click', () => {
   nav.classList.add('open');
 });
 nav.addEventListener('click', closeMenu);
+document.addEventListener('click', event => {
+  if (nav.classList.contains('open') && !menu.contains(event.target) && !nav.contains(event.target)) closeMenu();
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
     closeMenu();
@@ -64,6 +67,23 @@ photoDialog.querySelector('.photo-next').addEventListener('click', () => showPho
 photoDialog.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
   if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+});
+const galleryImage = photoDialog.querySelector('img');
+let swipeStart;
+galleryImage.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'touch' && event.isPrimary) {
+    swipeStart = {id: event.pointerId, x: event.clientX, y: event.clientY};
+  }
+});
+galleryImage.addEventListener('pointercancel', () => { swipeStart = null; });
+galleryImage.addEventListener('pointerup', event => {
+  if (swipeStart?.id !== event.pointerId) return;
+  const x = event.clientX - swipeStart.x;
+  const y = event.clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.abs(x) >= 42 && Math.abs(x) > Math.abs(y) * 1.5) {
+    showPhoto(currentPhoto + Math.sign(-x));
+  }
 });
 
 const videoPlayer = videoDialog.querySelector('.video-player');
