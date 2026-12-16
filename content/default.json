@@ -1,0 +1,335 @@
+{
+  "site": {
+    "brand": "Deep Roots Strong Dance",
+    "brandFirstLine": "Deep Roots",
+    "brandSecondLine": "Strong Dance",
+    "title": "Deep Roots Strong Dance | Winnipeg Bellydance",
+    "description": "Winnipeg bellydance with Accalia Robertson. Book performances, explore classes and workshops, and bring bellydance to your celebration.",
+    "skipLink": "Skip to content",
+    "menu": "Menu",
+    "navigationLabel": "Main navigation"
+  },
+  "navigation": {
+    "about": "About",
+    "offerings": "Offerings",
+    "videos": "Videos",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "booking": "Book a performance"
+  },
+  "hero": {
+    "eyebrow": "Bellydance in Winnipeg, Manitoba",
+    "headline": "Deep Roots",
+    "accent": "Strong Dance",
+    "description": "Bellydance performances, classes, and workshops with Accalia Robertson.",
+    "primaryButton": "Explore offerings",
+    "secondaryButton": "Watch performances",
+    "photoAlt": "Accalia Robertson in motion on a dark stage, wearing a gold costume.",
+    "photoCaption": "Accalia Robertson · In performance"
+  },
+  "about": {
+    "eyebrow": "The artist",
+    "title": "Meet Accalia.",
+    "photoAlt": "Accalia in a vintage bellydance portrait, looking upward with her arms extended.",
+    "photoCaption": "Accalia Robertson · Founder & director",
+    "introduction": "Accalia Robertson is the founder and director of Deep Roots Strong Dance® and a recipient of the Dance Manitoba Gold Award and a Manitoba Arts Council grant.",
+    "work": "Her work spans weddings and festivals across Canada, Folklorama’s first Egyptian pavilion, and choreography for the Canadian Palestinian Association’s Arabic Heritage Celebration. She has performed with Adham Shaikh, Desert Dwellers, and Mohamed El Sayed.",
+    "training": "A certified Datura Style™ practitioner, she has studied fusion, ITS, Egyptian, and classical bellydance. Her classes are LGBTTQ* safe spaces, and proceeds from selected events support animal rights and humanitarian organizations.",
+    "link": "See Accalia dance"
+  },
+  "offerings": {
+    "eyebrow": "Perform · Learn · Celebrate",
+    "title": "Ways to dance with us.",
+    "performance": {
+      "title": "Live performance",
+      "description": "Bellydance for weddings, festivals, and special events across Manitoba.",
+      "photoAlt": "Accalia performs with a veil at a wedding.",
+      "shortRate": "$250",
+      "shortSet": "12-minute set",
+      "longRate": "$500",
+      "longSet": "20-minute set",
+      "link": "Ask about booking"
+    },
+    "classes": {
+      "title": "Classes & workshops",
+      "description": "Learn with Accalia and guest instructors in a supportive, LGBTTQ*-affirming space. Sign up for news about upcoming classes, workshops, and lessons.",
+      "photoAlt": "Bellydance students perform together onstage.",
+      "link": "Get class updates"
+    },
+    "parties": {
+      "title": "Bellydance parties",
+      "description": "Get your group moving with a private bellydance lesson for birthdays and bachelorettes.",
+      "photoAlt": "A group of dancers gathers in a circle.",
+      "smallRate": "$15 per person",
+      "smallGroup": "Groups of 6–9",
+      "largeRate": "$12 per person",
+      "largeGroup": "Groups of 10+",
+      "link": "Plan a party"
+    },
+    "rateNote": "Rates may be higher on select holidays, including New Year’s Eve."
+  },
+  "videos": {
+    "eyebrow": "From the stage",
+    "title": "See the movement.",
+    "description": "Watch Accalia perform live drum solos, Egyptian rhythms, and fusion choreography.",
+    "channelLabel": "Visit the YouTube channel",
+    "channelUrl": "https://www.youtube.com/user/5calia",
+    "watchLabel": "Watch",
+    "openVideoLabel": "Open on YouTube",
+    "items": [
+      {
+        "title": "Fusion Bellydance",
+        "id": "yqxqSjrJsm0"
+      },
+      {
+        "title": "Drum Solo",
+        "id": "aqXjrlcfn-s"
+      },
+      {
+        "title": "Arabic Rhythm Solo",
+        "id": "VSgT-HIGypc"
+      },
+      {
+        "title": "Ellie Goulding Lights",
+        "id": "FPe5jE_WMzw"
+      },
+      {
+        "title": "Gangsta’s Paradise Remix",
+        "id": "vT6T7CgscMA"
+      },
+      {
+        "title": "Bhangra Music",
+        "id": "RRQlrgtBlIw"
+      }
+    ]
+  },
+  "quote": {
+    "line": "When you show up authentic, you create the space for others to do the same.",
+    "accent": "Dance in your truth.",
+    "attribution": "Accalia"
+  },
+  "gallery": {
+    "eyebrow": "Onstage & behind the scenes",
+    "title": "The photo gallery.",
+    "description": "Performances, rehearsals, and moments from the Deep Roots Strong Dance community.",
+    "showAll": "See all photos",
+    "showLess": "Show fewer photos",
+    "photos": [
+      {
+        "caption": "Dance grant recipient article",
+        "alt": "Dance grant recipient article"
+      },
+      {
+        "caption": "Dance Manitoba Gold Award",
+        "alt": "Dance Manitoba Gold Award"
+      },
+      {
+        "caption": "Deep Roots Strong Dance student performance",
+        "alt": "Deep Roots Strong Dance student performance"
+      },
+      {
+        "caption": "Fire dance with Accalia and Amy Blaze",
+        "alt": "Fire dance with Accalia and Amy Blaze"
+      },
+      {
+        "caption": "Frostbite Circus: Blacksmith’s Ball",
+        "alt": "Frostbite Circus: Blacksmith’s Ball"
+      },
+      {
+        "caption": "Hookah lounge performance",
+        "alt": "Hookah lounge performance"
+      },
+      {
+        "caption": "Frostbite Circus: Heartache Hotel",
+        "alt": "Frostbite Circus: Heartache Hotel"
+      },
+      {
+        "caption": "Interview with CTV",
+        "alt": "Interview with CTV"
+      },
+      {
+        "caption": "Performing with Adham Shaikh",
+        "alt": "Performing with Adham Shaikh"
+      },
+      {
+        "caption": "After training with Rachel Brice",
+        "alt": "After training with Rachel Brice"
+      },
+      {
+        "caption": "Zil practice at Datura Studio in Portland",
+        "alt": "Zil practice at Datura Studio in Portland"
+      },
+      {
+        "caption": "Egypt Pavilion at Folklorama | DuckWorks Photography",
+        "alt": "Egypt Pavilion at Folklorama"
+      },
+      {
+        "caption": "Saidi dance | DuckWorks Photography",
+        "alt": "Saidi dance"
+      },
+      {
+        "caption": "Gala sword performance",
+        "alt": "Gala sword performance"
+      },
+      {
+        "caption": "Deep Roots Strong Dance Company ensemble",
+        "alt": "Deep Roots Strong Dance Company ensemble"
+      },
+      {
+        "caption": "Deep Roots Strong Dance Company ensemble onstage",
+        "alt": "Deep Roots Strong Dance Company ensemble onstage"
+      },
+      {
+        "caption": "Deep Roots Strong Dance project",
+        "alt": "Deep Roots Strong Dance project"
+      },
+      {
+        "caption": "Egypt Pavilion at Folklorama",
+        "alt": "Egypt Pavilion at Folklorama"
+      },
+      {
+        "caption": "Sunset wings",
+        "alt": "Sunset wings"
+      },
+      {
+        "caption": "Hendrix portrait | Valenteena Gabineytova",
+        "alt": "Hendrix portrait"
+      },
+      {
+        "caption": "Wedding veil | Alex D Photography",
+        "alt": "Wedding veil"
+      },
+      {
+        "caption": "Palm torches | Scott Noga Photography",
+        "alt": "Palm torches"
+      },
+      {
+        "caption": "Fire sword | Alex D Photography",
+        "alt": "Fire sword"
+      },
+      {
+        "caption": "Saidi duet | DuckWorks Photography",
+        "alt": "Saidi duet"
+      },
+      {
+        "caption": "Wings at dusk | Scott Noga Photography",
+        "alt": "Wings at dusk"
+      },
+      {
+        "caption": "Egyptian Hagallah | DuckWorks Photography",
+        "alt": "Egyptian Hagallah"
+      },
+      {
+        "caption": "Wedding veil performance | Alex D Photography",
+        "alt": "Wedding veil performance"
+      },
+      {
+        "caption": "Accalia in an oilslick bedlah | Brad Madzur Photography",
+        "alt": "Accalia in an oilslick bedlah"
+      },
+      {
+        "caption": "LED wings | Scott Noga Photography",
+        "alt": "LED wings"
+      },
+      {
+        "caption": "Bellydance performance collage",
+        "alt": "Bellydance performance collage"
+      },
+      {
+        "caption": "Dancing for Desert Dwellers at MEME",
+        "alt": "Dancing for Desert Dwellers at MEME"
+      },
+      {
+        "caption": "FemFest",
+        "alt": "FemFest"
+      },
+      {
+        "caption": "Fire sword performance from behind",
+        "alt": "Fire sword performance from behind"
+      },
+      {
+        "caption": "Hendrix solo: Take My Earth",
+        "alt": "Hendrix solo: Take My Earth"
+      },
+      {
+        "caption": "Adham Shaikh performance at MEME",
+        "alt": "Adham Shaikh performance at MEME"
+      },
+      {
+        "caption": "Solstice electronic music event",
+        "alt": "Solstice electronic music event"
+      },
+      {
+        "caption": "Solstice performers",
+        "alt": "Solstice performers"
+      },
+      {
+        "caption": "Kayla performing at Solstice",
+        "alt": "Kayla performing at Solstice"
+      },
+      {
+        "caption": "Vampire trio",
+        "alt": "Vampire trio"
+      },
+      {
+        "caption": "Vintage bellydance portrait of Accalia",
+        "alt": "Vintage bellydance portrait of Accalia"
+      },
+      {
+        "caption": "Dancer huddle",
+        "alt": "Dancer huddle"
+      },
+      {
+        "caption": "Fire sword",
+        "alt": "Fire sword"
+      },
+      {
+        "caption": "Hendrix performance collage",
+        "alt": "Hendrix performance collage"
+      },
+      {
+        "caption": "Hendrix solo: Shivers",
+        "alt": "Hendrix solo: Shivers"
+      },
+      {
+        "caption": "Dance intensive",
+        "alt": "Dance intensive"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Winnipeg, Manitoba",
+    "title": "Let’s dance.",
+    "description": "Planning an event or interested in classes? Get in touch with Accalia.",
+    "email": "info@deeproots-strongdance.com",
+    "bookingSubject": "Performance booking enquiry",
+    "partySubject": "Bellydance party enquiry"
+  },
+  "newsletter": {
+    "title": "Class updates",
+    "description": "Get an email about upcoming classes, workshops, and lessons.",
+    "emailLabel": "Email address",
+    "placeholder": "you@example.com",
+    "submit": "Join the list",
+    "sending": "Signing up…",
+    "success": "You’re on the list. Thanks for signing up!",
+    "error": "Sign-up is temporarily unavailable. Please try again or email Accalia.",
+    "consent": "By signing up, you agree to receive class updates from Deep Roots Strong Dance."
+  },
+  "footer": {
+    "copyright": "Deep Roots Strong Dance®",
+    "instagram": "Instagram",
+    "instagramUrl": "https://www.instagram.com/accalia_dance/",
+    "facebook": "Facebook",
+    "facebookUrl": "https://www.facebook.com/DeepRootsStrongDance",
+    "youtube": "YouTube",
+    "backToTop": "Back to top"
+  },
+  "controls": {
+    "close": "Close",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "photoViewer": "Gallery photo",
+    "videoViewer": "Performance video"
+  }
+}

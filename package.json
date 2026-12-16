@@ -1,0 +1,25 @@
+{
+  "name": "deeproots-strongdance",
+  "version": "1.0.0",
+  "description": "Deep Roots Strong Dance website and content editor",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local scripts/dev.js",
+    "check": "node scripts/check.js",
+    "start": "npm run dev"
+  },
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "jose": "6.3.1"
+  },
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "overrides": {
+    "@vercel/oidc": "4.0.6"
+  }
+}
