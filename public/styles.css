@@ -45,8 +45,7 @@ h3{font-size:clamp(1.6rem,2.1vw,2.2rem);letter-spacing:-.038em}
 .header-inner{min-height:5rem;display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
 .brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--cream);flex:none;font-family:var(--display);font-size:1.17rem;line-height:1.05}
 .brand small{display:block;margin-top:.3rem;font:700 .59rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
-.brand-mark{display:grid;place-items:center;width:2.42rem;height:2.42rem;color:var(--gold);border:1px solid #e4b79182;border-radius:50%}
-.brand-mark svg{width:1.4rem;height:1.4rem}
+.brand-mark{display:block;width:2.42rem;height:2.42rem}
 #site-nav{display:flex;align-items:center;gap:clamp(.9rem,2.5vw,2.55rem)}
 #site-nav a{font-size:.86rem;font-weight:600;color:#e9d8cc}
 #site-nav a:hover{color:var(--gold)}

@@ -13,7 +13,6 @@ const glyphs = {
   next: '<path d="m9 6 6 6-6 6"/>',
   expand: '<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
   up: '<path d="M12 20V4m-6 6 6-6 6 6"/>',
-  mark: '<path d="M12 20V5m0 9C7.5 14 5 11.5 5 8c4.5 0 7 2.5 7 6Zm0-3c4.5 0 7-2.5 7-6-4.5 0-7 2.5-7 6ZM8 20h8"/>',
   menu: '<path d="M4 8h16M4 16h16"/>'
 };
 
@@ -50,7 +49,7 @@ const photoOrder = [...featuredPhotos, ...Array.from({length: 45}, (_, i) => i +
 
 export function renderSite(c, {preview = false} = {}) {
   const { site, navigation: nav, hero, about, offerings: offers, videos, quote, gallery, contact, newsletter, footer, controls } = c;
-  const brand = `<a class="brand" href="#top" aria-label="${e(site.brand)}"><span class="brand-mark">${icon('mark')}</span><span>${e(site.brandFirstLine)}<small>${e(site.brandSecondLine)}</small></span></a>`;
+  const brand = `<a class="brand" href="#top" aria-label="${e(site.brand)}"><img class="brand-mark" src="/logo.svg" alt="" width="40" height="40"><span>${e(site.brandFirstLine)}<small>${e(site.brandSecondLine)}</small></span></a>`;
   const navLinks = ['about', 'offerings', 'videos', 'gallery', 'contact'].map(id => `<a href="#${id}">${e(nav[id])}</a>`).join('');
   const rates = (rows) => `<dl class="rates">${rows.map(([name, cost]) => `<div><dt>${e(name)}</dt><dd>${e(cost)}</dd></div>`).join('')}</dl>`;
   const offerCards = [
